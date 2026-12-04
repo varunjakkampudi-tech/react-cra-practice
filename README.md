@@ -1,70 +1,30 @@
-# CodeReact
+# React Training Lab (Create React App)
 
-A React practice/sandbox app bootstrapped with Create React App, used for experimenting with components and UI patterns.
+A small React sandbox for practicing component composition and the browser mounting lifecycle. The current baseline renders a single “Working” message. This is a learning project, not a deployed product or a feature-complete application.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+From the repository root, with Node.js and npm available:
 
-### `npm start`
+```sh
+npm ci
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open [localhost:3000](http://localhost:3000) if the development server does not open a browser. The page should display **Working**. If port 3000 is in use, follow the address printed by the development server.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## How the app starts
 
-### `npm test`
+1. [`public/index.html`](public/index.html) provides the root element.
+2. [`src/index.js`](src/index.js) creates the React root, imports [global styles](src/index.css), and renders the app in Strict Mode.
+3. [`src/App.js`](src/App.js) contains the current screen. Start here when trying a new component.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Commands
 
-### `npm run build`
+| Command | Purpose |
+| --- | --- |
+| `npm start` | Start the development server. |
+| `npm run build` | Generate a production-mode bundle in `build/`. This does not deploy it. |
+| `npm test` | Start the configured test runner. This guide does not assert that a test suite exists or passes. |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+For a first exercise, split the message into its own component, pass the message as a prop, and add a rendering test. Use the existing tooling for the exercise; migrating away from Create React App is a separate change.
