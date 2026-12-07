@@ -3,5 +3,5 @@ import App from './App';
 
 test('renders the starter status message', () => {
   render(<App />);
-  expect(screen.getByText('Working')).toBeInTheDocument();
+  expect(screen.getByText('Working').textContent).toBe('Working');
 });
