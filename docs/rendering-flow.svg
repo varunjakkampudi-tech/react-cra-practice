@@ -14,14 +14,14 @@
     <rect x="32" y="207" width="294" height="48" rx="9"/>
     <rect x="32" y="278" width="294" height="48" rx="9"/>
     <rect x="376" y="136" width="232" height="48" rx="9"/>
-    <rect x="376" y="207" width="232" height="48" rx="9"/>
+    <rect x="376" y="278" width="232" height="48" rx="9"/>
   </g>
   <g fill="none" stroke="#397484" stroke-width="2" marker-end="url(#arrow)">
     <path d="M179 115V132"/>
     <path d="M179 186V203"/>
     <path d="M179 257V274"/>
     <path d="M328 160H372" stroke-dasharray="5 4"/>
-    <path d="M374 231H330" stroke-dasharray="5 4"/>
+    <path d="M374 302H330" stroke-dasharray="5 4"/>
   </g>
   <g font-family="system-ui, sans-serif" font-size="15" fill="#122b39">
     <text x="49" y="95">HTML template supplies #root</text>
@@ -29,6 +29,6 @@
     <text x="49" y="237">Strict Mode wraps App</text>
     <text x="49" y="308">App renders “Working”</text>
     <text x="393" y="166">Imports global CSS</text>
-    <text x="393" y="237">Test renders App directly</text>
+    <text x="393" y="308">Test renders App directly</text>
   </g>
 </svg>
