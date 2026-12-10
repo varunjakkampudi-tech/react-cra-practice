@@ -33,7 +33,7 @@ CI=true npm run build
 
 In PowerShell, run `$env:CI = 'true'` first, then run the two `npm` commands without the `CI=true` prefix. The same test and build run on pull requests targeting `develop` and pushes to it. A successful build produces the static `build/` directory; it does not publish it.
 
-To check the browser rendering path, open the local development URL and confirm that **Working** loads from the mounted app. This complements the rendering test, which skips the HTML mount and global CSS.
+To check the browser rendering path, open the local development URL and confirm that **Working** loads from the mounted app. This complements the rendering test, which skips the HTML mount and global CSS. For the negative case, disable JavaScript in the browser and reload. The HTML template should show “Enable JavaScript to run this React training lab.” instead of the React status. Re-enable JavaScript and reload to see **Working** again.
 
 ## First exercise
 
