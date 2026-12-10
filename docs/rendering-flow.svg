@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="354" viewBox="0 0 640 354" role="img" aria-labelledby="title desc">
+  <title id="title">React Training Lab rendering flow</title>
+  <desc id="desc">The root element in the HTML template connects to the browser entry, which mounts App in Strict Mode. App renders Working in the DOM. The entry also imports global CSS, and the rendering test mounts App directly without the browser entry.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#397484"/>
+    </marker>
+  </defs>
+  <rect width="640" height="354" rx="20" fill="#f1f8fa"/>
+  <text x="32" y="40" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#122b39">Browser rendering path</text>
+  <g fill="#fff" stroke="#8eb4bd">
+    <rect x="32" y="65" width="294" height="48" rx="9"/>
+    <rect x="32" y="136" width="294" height="48" rx="9"/>
+    <rect x="32" y="207" width="294" height="48" rx="9"/>
+    <rect x="32" y="278" width="294" height="48" rx="9"/>
+    <rect x="376" y="136" width="232" height="48" rx="9"/>
+    <rect x="376" y="278" width="232" height="48" rx="9"/>
+  </g>
+  <g fill="none" stroke="#397484" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M179 115V132"/>
+    <path d="M179 186V203"/>
+    <path d="M179 257V274"/>
+    <path d="M328 160H372" stroke-dasharray="5 4"/>
+    <path d="M374 302H330" stroke-dasharray="5 4"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#122b39">
+    <text x="49" y="95">HTML template supplies #root</text>
+    <text x="49" y="166">Browser entry calls createRoot</text>
+    <text x="49" y="237">Strict Mode wraps App</text>
+    <text x="49" y="308">App renders “Working”</text>
+    <text x="393" y="166">Imports global CSS</text>
+    <text x="393" y="308">Test renders App directly</text>
+  </g>
+</svg>

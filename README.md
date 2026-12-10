@@ -1,30 +1,40 @@
-# React Training Lab (Create React App)
+# React Training Lab
 
-A small React sandbox for practicing component composition and the browser mounting lifecycle. The current baseline renders a single “Working” message. This is a learning project, not a deployed product or a feature-complete application.
+A minimal React lab for tracing how a component reaches the browser. The current screen displays **Working**. There is no backend, fetch request, user data, client routing, or persistence. Create React App (CRA) provides the existing build and test tooling; this is not a production starter or a deployed service.
 
-## Run locally
+## Quick start
 
-From the repository root, with Node.js and npm available:
+Use Node.js 22 and npm from the repository root. The [CI workflow](.github/workflows/ci.yml) also verifies Node.js 20.
 
 ```sh
-npm ci
+npm ci --ignore-scripts --no-audit --no-fund
 npm start
 ```
 
-Open [localhost:3000](http://localhost:3000) if the development server does not open a browser. The page should display **Working**. If port 3000 is in use, follow the address printed by the development server.
+Open [localhost:3000](http://localhost:3000), or use the URL the server prints if that port is occupied. You should see **Working**.
 
-## How the app starts
+## Browser rendering path
 
-1. [`public/index.html`](public/index.html) provides the root element.
-2. [`src/index.js`](src/index.js) creates the React root, imports [global styles](src/index.css), and renders the app in Strict Mode.
-3. [`src/App.js`](src/App.js) contains the current screen. Start here when trying a new component.
+![HTML root → browser entry → Strict Mode and App → Working; the entry imports global CSS, and the test renders App separately.](docs/rendering-flow.svg)
 
-## Commands
-
-| Command | Purpose |
+| Source | Responsibility |
 | --- | --- |
-| `npm start` | Start the development server. |
-| `npm run build` | Generate a production-mode bundle in `build/`. This does not deploy it. |
-| `npm test` | Start the configured test runner. This guide does not assert that a test suite exists or passes. |
+| [HTML template](public/index.html) | Supplies the mount element and page metadata. |
+| [Browser entry](src/index.js) | Imports global CSS, creates the root and wraps the component in React Strict Mode. |
+| [App component](src/App.js) | Produces the visible status text without external input. |
+| [Rendering test](src/App.test.js) | Mounts the component in the test environment and checks the visible status text. It does not start the browser entry point. |
 
-For a first exercise, split the message into its own component, pass the message as a prop, and add a rendering test. Use the existing tooling for the exercise; migrating away from Create React App is a separate change.
+## Verify a change
+
+```sh
+CI=true npm test -- --watchAll=false
+CI=true npm run build
+```
+
+In PowerShell, run `$env:CI = 'true'` first, then run the two `npm` commands without the `CI=true` prefix. The same test and build run on pull requests targeting `develop` and pushes to it. A successful build produces the static `build/` directory; it does not publish it.
+
+To check the browser rendering path, open the local development URL and confirm that **Working** loads from the mounted app. This complements the rendering test, which skips the HTML mount and global CSS.
+
+## First exercise
+
+Extract the paragraph into a separate component, pass the message as a prop, then add a second test with a different message. Leave the default screen unchanged. This separates component reuse from the browser mounting lifecycle without introducing routing or new dependencies.
